@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<!-- 
+    UK Tax Calculator - Main HTML Page
+    
+    This is the main entry point for the UK Tax Calculator application.
+    It provides the user interface for inputting salary and tax information,
+    and displays the calculated tax and National Insurance contributions.
+    
+    Structure:
+    - Head: Meta tags, title, CSS links, Google Fonts
+    - Body: Header, main content with calculator card, results section
+    - Scripts: tax-calculator.js (calculation engine), script.js (UI controller)
+-->
+<html lang="en">
+<head>
+    <!-- Character encoding for proper text display -->
+    <meta charset="UTF-8">
+    <!-- Viewport meta tag for responsive design on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page title shown in browser tab -->
+    <title>Salary and Tax Deductions Calculator</title>
+    <!-- Link to main stylesheet for UI styling -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts - Inter font family for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Main container for centering content -->
+    <div class="container">
+        <!-- Header section with application title -->
+        <header class="header">
+            <h1 class="title">Salary and Tax Deductions Calculator</h1>
+        </header>
+
+        <!-- Main content area -->
+        <main class="main-content">
+            <!-- Calculator card containing form and results -->
+            <div class="calculator-card">
+                <!-- 
+                    Tax Calculator Form
+                    
+                    This form collects all required information for tax calculation:
+                    - Tax Year: Determines which tax bands and thresholds to use
+                    - Pay Frequency: Weekly, Monthly, or Yearly
+                    - Gross Salary: The salary amount in selected frequency
+                    - Tax Code Letter: L (progressive), BR/D0/D1 (flat rates)
+                    - Tax Code Number: Optional number for personal allowance calculation
+                -->
+                <form id="taxCalculatorForm" class="form">
+                    <div class="form-section">
+                        
+                        <!-- Grid layout for form fields (2 columns on desktop) -->
+                        <div class="form-grid">
+                            <!-- 
+                                Tax Year Selection
+                                
+                                Dropdown to select the tax year for calculation.
+                                Different tax years have different tax bands and NI thresholds.
+                                Supported years: 2022-2023 through 2026-2027
+                            -->
+                            <div class="form-group">
+                                <label for="taxYear" class="form-label">Tax Year</label>
+                                <select id="taxYear" name="taxYear" class="form-select" required>
+                                    <option value="">Select tax year</option>
+                                    <option value="2022-2023">2022-2023</option>
+                                    <option value="2023-2024">2023-2024</option>
+                                    <option value="2024-2025">2024-2025</option>
+                                    <option value="2025-2026">2025-2026</option>
+                                    <option value="2026-2027">2026-2027</option>
+                                </select>
+                            </div>
+
+                            <!-- 
+                                Pay Frequency Selection
+                                
+                                Dropdown to select how the salary is paid:
+                                - Weekly: Salary paid per week (52 times per year)
+                                - Monthly: Salary paid per month (12 times per year)
+                                - Yearly: Annual salary
+                                
+                                This affects how the salary is converted to annual for calculations.
+                            -->
+                            <div class="form-group">
+                                <label for="payFrequency" class="form-label">Pay Frequency</label>
+                                <select id="payFrequency" name="payFrequency" class="form-select" required>
+                                    <option value="">Select frequency</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                    <option value="yearly">Yearly</option>
+                                </select>
+                            </div>
+
+                            <!-- 
+                                Gross Salary Input
+                                
+                                Numeric input for the gross salary amount.
+                                Includes a £ prefix for visual clarity.
+                                Validation ensures positive numbers only.
+                            -->
+                            <div class="form-group">
+                                <label for="grossSalary" class="form-label">Gross Salary</label>
+                                <div class="input-with-prefix">
+                                    <span class="input-prefix">£</span>
+                                    <input 
+                                        type="number" 
+                                        id="grossSalary" 
+                                        name="grossSalary" 
+                                        class="form-input" 
+                                        placeholder="0.00"
+                                        step="0.01"
+                                        min="0"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- 
+                                Tax Code Letter Selection
+                                
+                                Dropdown to select the tax code letter:
+                                - L: Standard tax code with progressive tax bands and personal allowance
+                                - BR: Basic Rate - 20% flat rate on entire salary (no personal allowance)
+                                - D0: Higher Rate - 40% flat rate on entire salary (no personal allowance)
+                                - D1: Additional Rate - 45% flat rate on entire salary (no personal allowance)
+                            -->
+                            <div class="form-group">
+                                <label for="letterTaxCode" class="form-label">Letter in Tax Code</label>
+                                <select id="letterTaxCode" name="letterTaxCode" class="form-select" required>
+                                    <option value="">Select letter</option>
+                                    <option value="L">L</option>
+                                    <option value="BR">BR</option>
+                                    <option value="D0">D0</option>
+                                    <option value="D1">D1</option>
+                                </select>
+                            </div>
+
+                            <!-- 
+                                Tax Code Number Input (Optional)
+                                
+                                Optional numeric input for the tax code number.
+                                For L code: Multiplied by 10 to get personal allowance (e.g., 1257 = £12,570)
+                                For BR/D0/D1 codes: Not used (flat rate codes don't use personal allowance)
+                                
+                                Defaults to 1257 (standard personal allowance of £12,570) if left blank.
+                            -->
+                            <div class="form-group">
+                                <label for="numberTaxCode" class="form-label">Number element of Tax Code</label>
+                                <input 
+                                    type="number" 
+                                    id="numberTaxCode" 
+                                    name="numberTaxCode" 
+                                    class="form-input" 
+                                    placeholder="1257"
+                                    min="0"
+                                >
+                                <small class="form-hint">Optional field</small>
+                            </div>
+                        </div>
+
+                        <!-- 
+                            Calculate Button
+                            
+                            Submits the form and triggers the tax calculation.
+                            Shows loading state during calculation.
+                        -->
+                        <button type="submit" class="calculate-btn">
+                            <span class="btn-text">Calculate</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- 
+                    Results Section
+                    
+                    This section displays the calculated tax and NI values.
+                    It's hidden by default and shown after successful calculation.
+                    All fields are readonly (user cannot modify results).
+                -->
+                <div id="resultsSection" class="results-section">
+                    
+                    <!-- Grid layout for result fields (2 columns on desktop) -->
+                    <div class="results-grid">
+                        <!-- 
+                            Tax Deducted
+                            
+                            The total income tax deducted from the salary.
+                            Calculated based on tax code and tax bands.
+                        -->
+                        <div class="result-item">
+                            <label class="result-label">Tax Deducted</label>
+                            <div class="input-with-prefix">
+                                <span class="input-prefix">£</span>
+                                <input 
+                                    type="text" 
+                                    id="taxDeducted" 
+                                    class="result-input" 
+                                    readonly
+                                    placeholder="0.00"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- 
+                            Employee's NI
+                            
+                            The employee's National Insurance contributions.
+                            Calculated based on fixed thresholds (not tax year dependent).
+                        -->
+                        <div class="result-item">
+                            <label class="result-label">Employee's NI</label>
+                            <div class="input-with-prefix">
+                                <span class="input-prefix">£</span>
+                                <input 
+                                    type="text" 
+                                    id="employeeNI" 
+                                    class="result-input" 
+                                    readonly
+                                    placeholder="0.00"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- 
+                            Net Pay (Take home pay)
+                            
+                            The amount the employee actually receives after
+                            deducting income tax and employee NI.
+                            Formula: Gross Salary - Tax Deducted - Employee NI
+                        -->
+                        <div class="result-item">
+                            <label class="result-label">Net Pay (Take home pay)</label>
+                            <div class="input-with-prefix">
+                                <span class="input-prefix">£</span>
+                                <input 
+                                    type="text" 
+                                    id="netPay" 
+                                    class="result-input" 
+                                    readonly
+                                    placeholder="0.00"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- 
+                            Employer's NI
+                            
+                            The employer's National Insurance contributions.
+                            Calculated based on tax year-specific thresholds and rates.
+                            Independent of tax codes.
+                        -->
+                        <div class="result-item">
+                            <label class="result-label">Employer's NI</label>
+                            <div class="input-with-prefix">
+                                <span class="input-prefix">£</span>
+                                <input 
+                                    type="text" 
+                                    id="employerNI" 
+                                    class="result-input" 
+                                    readonly
+                                    placeholder="0.00"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- 
+                            Total Employer Cost
+                            
+                            The total cost to the employer for the employee.
+                            Formula: Gross Salary + Employer NI
+                            
+                            This is important for employers to understand the full
+                            cost of employment beyond just the salary.
+                        -->
+                        <div class="result-item">
+                            <label class="result-label">Total Employer Cost</label>
+                            <div class="input-with-prefix">
+                                <span class="input-prefix">£</span>
+                                <input 
+                                    type="text" 
+                                    id="totalEmployerCost" 
+                                    class="result-input" 
+                                    readonly
+                                    placeholder="0.00"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 
+                        Tax Breakdown Section (Hidden by default)
+                        
+                        This section shows detailed breakdown of tax calculations:
+                        - Personal allowance used
+                        - Taxable income
+                        - Tax bands with rates and amounts
+                        
+                        Currently hidden as it's not used in the main flow,
+                        but available for future enhancement.
+                    -->
+                    <div class="tax-breakdown" id="taxBreakdown" style="display: none;">
+                        <h3 class="breakdown-title">Tax Breakdown</h3>
+                        <div class="breakdown-details">
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Personal Allowance:</span>
+                                <span class="breakdown-value" id="personalAllowance">£0.00</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Taxable Income:</span>
+                                <span class="breakdown-value" id="taxableIncome">£0.00</span>
+                            </div>
+                            <div id="taxBandsBreakdown"></div>
+                        </div>
+                    </div>
+
+                    <!-- 
+                        Note Section
+                        
+                        Important disclaimer about calculator limitations.
+                        The calculator is designed for standard employees only.
+                        Directors have different NI rules that are not implemented.
+                    -->
+                    <div class="note-section">
+                        <p class="note">
+                            <strong>Note:</strong> This calculator is only accurate for employees. Director's pay calculations may differ due to different rules.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 
+        JavaScript Scripts
+        
+        Load order is important:
+        1. tax-calculator.js: Core calculation engine (defines calculateUKTax function)
+        2. script.js: UI controller (uses calculateUKTax function)
+    -->
+    <script src="tax-calculator.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

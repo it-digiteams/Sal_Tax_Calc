@@ -1,0 +1,19 @@
+{
+  "name": "salary-tax-deductions-calculator",
+  "version": "1.0.0",
+  "description": "A modern UK Salary and Tax Deductions Calculator",
+  "main": "index.html",
+  "scripts": {
+    "serve": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "tax",
+    "calculator",
+    "uk",
+    "salary",
+    "ni",
+    "national-insurance"
+  ],
+  "author": "",
+  "license": "MIT"
+}

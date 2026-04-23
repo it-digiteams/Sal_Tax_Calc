@@ -1,0 +1,802 @@
+/**
+ * UK Tax Calculator - Stylesheet
+ * 
+ * This stylesheet provides all visual styling for the UK Tax Calculator.
+ * It uses a modern, clean design with:
+ * - Gradient background for visual appeal
+ * - Card-based layout for the calculator
+ * - Responsive design for mobile and desktop
+ * - Smooth transitions and animations
+ * - Clear visual hierarchy
+ * 
+ * Color Palette:
+ * - Primary: Purple gradient (#667eea to #764ba2)
+ * - Background: Light gray (#f7fafc)
+ * - Text: Dark gray (#2d3748, #4a5568)
+ * - Error: Red (#e53e3e)
+ * - Success: Green (#38a169)
+ */
+
+/* ============================================================================
+ * RESET AND BASE STYLES
+ * ============================================================================
+ * CSS reset to ensure consistent styling across browsers.
+ * Removes default margins/padding and sets box-sizing to border-box.
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/**
+ * Body styling
+ * 
+ * Sets the overall page styling including:
+ * - Font family (Inter with fallbacks)
+ * - Line height for readability
+ * - Text color
+ * - Purple gradient background
+ * - Minimum height to fill viewport
+ */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+    color: #1a1a1a;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ============================================================================
+ * LAYOUT COMPONENTS
+ * ============================================================================
+ */
+
+/**
+ * Container
+ * 
+ * Centers content on the page with a maximum width.
+ * Ensures content doesn't stretch too wide on large screens.
+ */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/**
+ * Header
+ * 
+ * Contains the application title.
+ * Centered and styled with white text for contrast against gradient.
+ */
+.header {
+    text-align: center;
+    margin-bottom: 10px;
+    color: white;
+}
+
+/**
+ * Title
+ * 
+ * Main heading for the application.
+ * Large, bold font with subtle text shadow for depth.
+ */
+.title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/**
+ * Main content area
+ * 
+ * Flex container that centers the calculator card horizontally
+ * and aligns it to the top of the viewport.
+ */
+.main-content {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/**
+ * Calculator card
+ * 
+ * Main container for the calculator form and results.
+ * White card with rounded corners, shadow, and backdrop blur effect.
+ */
+.calculator-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    width: 100%;
+    max-width: 600px;
+    backdrop-filter: blur(10px);
+}
+
+/* ============================================================================
+ * FORM STYLING
+ * ============================================================================
+ */
+
+/**
+ * Form section
+ * 
+ * Container for form elements with bottom margin for spacing.
+ */
+.form-section {
+    margin-bottom: 20px;
+}
+
+/**
+ * Form grid
+ * 
+ * 2-column grid layout for form fields on desktop.
+ * Creates a clean, organized layout with consistent spacing.
+ */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/**
+ * Form group
+ * 
+ * Container for a single form field with its label.
+ * Uses flex column layout for vertical stacking.
+ */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/**
+ * Form label
+ * 
+ * Label text for form fields.
+ * Medium weight and gray color for clear hierarchy.
+ */
+.form-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #4a5568;
+    margin-bottom: 4px;
+}
+
+/**
+ * Form input and select
+ * 
+ * Base styling for all form inputs and select dropdowns.
+ * Includes border, padding, border-radius, and smooth transitions.
+ */
+.form-input,
+.form-select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+    color: #2d3748;
+}
+
+/**
+ * Form input and select focus state
+ * 
+ * Purple border and shadow when field is focused.
+ * Provides clear visual feedback for active field.
+ */
+.form-input:focus,
+.form-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/**
+ * Form input and select hover state
+ * 
+ * Slightly darker border on hover to indicate interactivity.
+ */
+.form-input:hover,
+.form-select:hover {
+    border-color: #cbd5e0;
+}
+
+/**
+ * Form select dropdown
+ * 
+ * Custom styling for select dropdowns:
+ * - Pointer cursor to indicate clickability
+ * - Removes default browser arrow
+ * - Adds custom SVG arrow icon
+ * - Extra padding on right for arrow
+ */
+.form-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5568' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+}
+
+/* ============================================================================
+ * INPUT WITH PREFIX (CURRENCY SYMBOL)
+ * ============================================================================
+ */
+
+/**
+ * Input with prefix container
+ * 
+ * Wrapper for inputs that have a prefix (e.g., £ symbol).
+ * Uses relative positioning for absolute prefix placement.
+ */
+.input-with-prefix {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/**
+ * Input prefix
+ * 
+ * The prefix symbol (e.g., £) positioned absolutely
+ * inside the input field.
+ */
+.input-prefix {
+    position: absolute;
+    left: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #4a5568;
+    z-index: 1;
+}
+
+/**
+ * Adjust padding for inputs with prefix
+ * 
+ * Adds extra left padding to prevent text overlap
+ * with the prefix symbol.
+ */
+.input-with-prefix .form-input,
+.input-with-prefix .result-input {
+    padding-left: 30px;
+}
+
+/* ============================================================================
+ * FORM HINTS
+ * ============================================================================
+ */
+
+/**
+ * Form hint
+ * 
+ * Small, italic text below form fields to provide
+ * additional guidance or information to the user.
+ */
+.form-hint {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+/* ============================================================================
+ * CALCULATE BUTTON
+ * ============================================================================
+ */
+
+/**
+ * Calculate button
+ * 
+ * Primary action button with purple gradient background.
+ * Includes hover lift effect and shadow for depth.
+ */
+.calculate-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/**
+ * Calculate button hover state
+ * 
+ * Lifts button slightly and increases shadow on hover
+ * for tactile feedback.
+ */
+.calculate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+/**
+ * Calculate button active state
+ * 
+ * Returns button to original position on click.
+ */
+.calculate-btn:active {
+    transform: translateY(0);
+}
+
+/**
+ * Button icon
+ * 
+ * Styling for any icons inside the button.
+ */
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+/* ============================================================================
+ * RESULTS SECTION
+ * ============================================================================
+ */
+
+/**
+ * Results section
+ * 
+ * Container for displaying calculation results.
+ * Separated from form with top border.
+ */
+.results-section {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #e2e8f0;
+}
+
+/**
+ * Results section hidden state
+ * 
+ * Hides the results section when no calculation has been performed.
+ */
+.results-section.hidden {
+    display: none;
+}
+
+/**
+ * Results grid
+ * 
+ * 2-column grid layout for result fields.
+ * Matches form grid layout for consistency.
+ */
+.results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+/**
+ * Result item
+ * 
+ * Container for a single result field with its label.
+ */
+.result-item {
+    display: flex;
+    flex-direction: column;
+}
+
+/**
+ * Result label
+ * 
+ * Label for result fields.
+ */
+.result-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #4a5568;
+    margin-bottom: 4px;
+}
+
+/**
+ * Result input
+ * 
+ * Read-only input field for displaying calculated values.
+ * Light gray background to indicate non-editable state.
+ */
+.result-input {
+    width: 100%;
+    padding: 10px 12px 10px 30px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: #f7fafc;
+    color: #2d3748;
+    cursor: not-allowed;
+}
+
+/**
+ * Result input focus state
+ * 
+ * Removes outline since field is read-only.
+ */
+.result-input:focus {
+    outline: none;
+}
+
+/* ============================================================================
+ * TAX BREAKDOWN SECTION
+ * ============================================================================
+ */
+
+/**
+ * Tax breakdown section
+ * 
+ * Detailed breakdown of tax calculations.
+ * Light blue background to differentiate from main results.
+ */
+.tax-breakdown {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/**
+ * Breakdown title
+ * 
+ * Heading for the tax breakdown section.
+ */
+.breakdown-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #0369a1;
+    margin-bottom: 15px;
+}
+
+/**
+ * Breakdown details
+ * 
+ * Container for breakdown items with vertical spacing.
+ */
+.breakdown-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/**
+ * Breakdown item
+ * 
+ * Single row in the breakdown with label and value.
+ * Bottom border for separation.
+ */
+.breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #e0f2fe;
+}
+
+/**
+ * Breakdown item (last child)
+ * 
+ * Removes bottom border from last item.
+ */
+.breakdown-item:last-child {
+    border-bottom: none;
+}
+
+/**
+ * Breakdown label
+ * 
+ * Label text for breakdown items.
+ */
+.breakdown-label {
+    font-size: 0.9rem;
+    color: #475569;
+    font-weight: 500;
+}
+
+/**
+ * Breakdown value
+ * 
+ * Value text for breakdown items.
+ */
+.breakdown-value {
+    font-size: 0.9rem;
+    color: #0369a1;
+    font-weight: 600;
+}
+
+/**
+ * Tax band item
+ * 
+ * Individual tax band in the breakdown.
+ */
+.tax-band-item {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+/**
+ * Tax band name
+ * 
+ * Name of the tax band (e.g., "Basic Rate").
+ */
+.tax-band-name {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+/**
+ * Tax band details
+ * 
+ * Container for tax band rate and amount.
+ */
+.tax-band-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/**
+ * Tax band rate
+ * 
+ * Tax rate percentage for the band.
+ */
+.tax-band-rate {
+    font-size: 0.8rem;
+    color: #059669;
+    font-weight: 600;
+}
+
+/**
+ * Tax band amount
+ * 
+ * Tax amount for the band.
+ */
+.tax-band-amount {
+    font-size: 0.9rem;
+    color: #0369a1;
+    font-weight: 600;
+}
+
+/* ============================================================================
+ * NOTE SECTION
+ * ============================================================================
+ */
+
+/**
+ * Note section
+ * 
+ * Important disclaimer or notice.
+ * Yellow/amber styling to draw attention.
+ */
+.note-section {
+    background: #fef5e7;
+    border-left: 4px solid #f39c12;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 30px;
+}
+
+/**
+ * Note text
+ * 
+ * Content of the note.
+ */
+.note {
+    font-size: 0.9rem;
+    color: #856404;
+    line-height: 1.6;
+}
+
+/**
+ * Note strong text
+ * 
+ * Emphasized text within the note.
+ */
+.note strong {
+    color: #9c6404;
+}
+
+/* ============================================================================
+ * RESPONSIVE DESIGN
+ * ============================================================================
+ */
+
+/**
+ * Tablet and mobile devices (max-width: 768px)
+ * 
+ * Adjusts layout for smaller screens:
+ * - Reduces padding
+ * - Changes grids to single column
+ * - Adjusts font sizes
+ */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .calculator-card {
+        padding: 25px;
+    }
+    
+    /* Change form grid to single column */
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    /* Change results grid to single column */
+    .results-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .calculate-btn {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/**
+ * Small mobile devices (max-width: 480px)
+ * 
+ * Further adjustments for very small screens:
+ * - Reduces card padding
+ * - Smaller title font
+ */
+@media (max-width: 480px) {
+    .calculator-card {
+        padding: 20px;
+    }
+    
+    .title {
+        font-size: 1.8rem;
+    }
+    
+    .section-title {
+        font-size: 1.3rem;
+    }
+}
+
+/* ============================================================================
+ * ANIMATIONS
+ * ============================================================================
+ */
+
+/**
+ * Fade in animation for results
+ * 
+ * Smooth fade-in and slide-up animation when results appear.
+ */
+.results-section:not(.hidden) {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/**
+ * Fade in keyframes
+ * 
+ * Defines the fade-in animation from transparent to opaque
+ * with a slight upward movement.
+ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================================
+ * LOADING STATE
+ * ============================================================================
+ */
+
+/**
+ * Calculate button loading state
+ * 
+ * Visual feedback during calculation:
+ * - Reduced opacity
+ * - Disabled cursor
+ * - Animated dots in button text
+ */
+.calculate-btn.loading {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/**
+ * Loading button text animation
+ * 
+ * Adds animated dots after button text ("Calculate...").
+ */
+.calculate-btn.loading .btn-text::after {
+    content: '...';
+    animation: dots 1.5s infinite;
+}
+
+/**
+ * Dots animation keyframes
+ * 
+ * Cycles through dot patterns: . .. ...
+ */
+@keyframes dots {
+    0%, 20% { content: '.'; }
+    40% { content: '..'; }
+    60%, 100% { content: '...'; }
+}
+
+/* ============================================================================
+ * ERROR STATES
+ * ============================================================================
+ */
+
+/**
+ * Form input and select error state
+ * 
+ * Red border and shadow to indicate validation error.
+ */
+.form-input.error,
+.form-select.error {
+    border-color: #e53e3e;
+    box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+}
+
+/**
+ * Error state focus
+ * 
+ * Maintains red border on focus.
+ */
+.form-input.error:focus,
+.form-select.error:focus {
+    border-color: #e53e3e;
+}
+
+/* ============================================================================
+ * SUCCESS STATES
+ * ============================================================================
+ */
+
+/**
+ * Form input and select success state
+ * 
+ * Green border and shadow to indicate valid input.
+ * Currently unused but available for future enhancement.
+ */
+.form-input.success,
+.form-select.success {
+    border-color: #38a169;
+    box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.1);
+}
